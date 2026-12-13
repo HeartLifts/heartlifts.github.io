@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HeartLifts: strength and conditioning in 45 minutes</title>
+<style>
+  /* Palette lifted from the app itself: iOS dark mode surfaces with the
+     system green (work) and orange (rest) the timer actually uses. */
+  :root {
+    --ink: #000000;
+    --panel: #1c1c1e;
+    --panel-2: #2c2c2e;
+    --line: #38383a;
+    --steel: #98989e;
+    --fog: #c7c7cc;
+    --paper: #f2f2f7;
+    --work: #30d158;
+    --work-dim: #248a3d;
+    --rest: #ff9f0a;
+    --stop: #ff453a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
+  }
+
+  body {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .display {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+  }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--work);
+    font-weight: 700;
+  }
+
+  /* ---- Nav ---- */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(0,0,0,0.82);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.01em; }
+  .brand .mark {
+    width: 26px; height: 26px; border-radius: 7px;
+    background: var(--work);
+    position: relative;
+  }
+  .brand .mark::after {
+    content: ""; position: absolute; inset: 7px 7px auto 7px; height: 3px;
+    background: var(--ink); box-shadow: 0 6px 0 var(--ink);
+  }
+  .nav-cta {
+    font-size: 14px; font-weight: 700; color: var(--ink);
+    background: var(--paper); border: none; border-radius: 8px;
+    padding: 9px 16px; cursor: pointer; text-decoration: none;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .nav-cta:hover { transform: translateY(-1px); background: #fff; }
+
+  /* ---- Hero ---- */
+  .hero { padding: 84px 0 72px; position: relative; }
+  .hero-grid {
+    display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center;
+  }
+  .hero h1 { font-size: clamp(42px, 6.6vw, 76px); margin: 18px 0 22px; }
+  .hero h1 .green { color: var(--work); }
+  .hero p.lead { font-size: 19px; color: var(--fog); max-width: 34ch; margin-bottom: 32px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .btn-primary {
+    background: var(--work); color: var(--ink); font-weight: 800; font-size: 15px;
+    border: none; border-radius: 10px; padding: 14px 26px; cursor: pointer; text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 8px 24px rgba(48,209,88,0.25);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(48,209,88,0.35); }
+  .btn-ghost { color: var(--fog); font-weight: 600; font-size: 15px; text-decoration: none; padding: 14px 4px; }
+  .btn-ghost:hover { color: var(--paper); }
+
+  /* ---- Timer device (hero, mirrors the in-app screen) ---- */
+  .device {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    padding: 28px 28px 24px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+    position: relative;
+  }
+  .device .phase { font-size: 17px; font-weight: 700; text-align: center; }
+  .device .exercise { font-size: 14px; color: var(--steel); margin: 3px 0 14px; text-align: center; }
+  .ring-wrap { display: flex; align-items: center; justify-content: center; padding: 6px 0 12px; }
+  .clock {
+    font-family: ui-rounded, -apple-system, "SF Pro Rounded", system-ui, sans-serif;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  .clock-sub { font-size: 11px; fill: var(--steel); }
+  .completion { margin-top: 16px; }
+  .completion .track { height: 5px; border-radius: 3px; background: var(--panel-2); overflow: hidden; }
+  .completion .track > span { display: block; height: 100%; width: 38%; background: var(--work); border-radius: 3px; }
+  .completion .cap { font-size: 12px; color: var(--steel); text-align: center; margin-top: 8px; }
+  .controls { display: flex; justify-content: center; align-items: center; gap: 44px; margin-top: 16px; color: var(--paper); }
+  .controls svg { display: block; }
+
+  /* ---- Stat strip ---- */
+  .strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--panel); }
+  .strip .wrap { display: flex; flex-wrap: wrap; gap: 40px; padding: 26px 24px; justify-content: space-between; }
+  .stat b { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; display: block; }
+  .stat span { font-size: 13px; color: var(--steel); }
+
+  /* ---- Section scaffolding ---- */
+  section.block { padding: 92px 0; }
+  .section-head { max-width: 48ch; margin-bottom: 52px; }
+  .section-head h2 { font-size: clamp(30px, 4.4vw, 46px); margin: 14px 0 16px; }
+  .section-head p { color: var(--fog); font-size: 17px; }
+
+  /* ---- Feature cards ---- */
+  .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+    padding: 28px; transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .card:hover { border-color: var(--work-dim); transform: translateY(-3px); }
+  .card .k { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--work); font-weight: 700; }
+  .card h3 { font-size: 20px; margin: 12px 0 8px; letter-spacing: -0.01em; }
+  .card p { color: var(--fog); font-size: 15px; }
+
+  /* ---- Session timeline ---- */
+  .timeline { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  .tl-row { display: grid; grid-template-columns: 92px 1fr 74px; align-items: center; gap: 16px;
+            padding: 15px 22px; border-bottom: 1px solid var(--line); }
+  .tl-row:last-child { border-bottom: none; }
+  .tl-time { font-variant-numeric: tabular-nums; color: var(--steel); font-size: 13px; font-weight: 600; }
+  .tl-bar { height: 26px; border-radius: 6px; position: relative; background: var(--panel-2); overflow: hidden; }
+  .tl-bar > i { position: absolute; inset: 0; display: block; }
+  .tl-bar.work > i { background: linear-gradient(90deg, var(--work), var(--work-dim)); }
+  .tl-bar.rest > i { background: var(--rest); opacity: 0.55; width: 55%; }
+  .tl-bar.super > i { background: repeating-linear-gradient(45deg, var(--work) 0 10px, var(--work-dim) 10px 20px); }
+  .tl-label { position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+              font-size: 12px; font-weight: 700; color: var(--ink); letter-spacing: 0.02em; }
+  .tl-bar.rest .tl-label { color: var(--paper); }
+  .tl-kind { font-size: 12px; font-weight: 700; text-align: right; color: var(--steel); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* ---- Philosophy pull ---- */
+  .pull { padding: 96px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--panel); }
+  .pull blockquote { font-size: clamp(26px, 3.6vw, 40px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.14; max-width: 22ch; }
+  .pull blockquote .green { color: var(--work); }
+  .pull cite { display: block; margin-top: 22px; font-style: normal; color: var(--steel); font-size: 14px; letter-spacing: 0.04em; }
+
+  /* ---- Pricing ---- */
+  .price-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 720px; }
+  .price {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 32px;
+    position: relative;
+  }
+  .price.feature { border-color: var(--work); }
+  .price .tag { position: absolute; top: -11px; left: 32px; background: var(--work); color: var(--ink);
+                font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; }
+  .price .amt { font-size: 44px; font-weight: 800; letter-spacing: -0.02em; }
+  .price .amt small { font-size: 15px; font-weight: 600; color: var(--steel); letter-spacing: 0; }
+  .price .amt s { font-size: 20px; font-weight: 600; color: var(--steel); margin-right: 8px; }
+  .price h3 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--steel); margin-bottom: 14px; }
+  .price ul { list-style: none; margin: 20px 0 0; }
+  .price li { font-size: 14px; color: var(--fog); padding: 7px 0 7px 22px; position: relative; }
+  .price li::before { content: ""; position: absolute; left: 0; top: 13px; width: 9px; height: 9px; border-radius: 2px; background: var(--work); }
+
+  /* ---- Footer ---- */
+  footer { padding: 60px 0 48px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: flex-end; }
+  footer p { color: var(--steel); font-size: 13px; max-width: 40ch; }
+  footer .links { display: flex; gap: 22px; }
+  footer a { color: var(--fog); text-decoration: none; font-size: 14px; }
+  footer a:hover { color: var(--work); }
+
+  /* ---- Reveal ---- */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .features, .price-grid { grid-template-columns: 1fr; }
+    .hero { padding: 54px 0 48px; }
+    .device { max-width: 420px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="mark"></span> HeartLifts</div>
+    <a class="nav-cta" href="#get">Get the app</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Push · Pull · Legs + Upper / Lower</span>
+      <h1 class="display">The whole workout.<br><span class="green">Before they wake up.</span></h1>
+      <p class="lead">You have the gear in the garage. You know how to train. What you don't have is an hour. HeartLifts runs a complete strength session in 35 minutes and gets you back to your family.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#get">Start training</a>
+        <a class="btn-ghost" href="#how">See how a session runs &rsaquo;</a>
+      </div>
+    </div>
+
+    <div class="device" aria-label="Live workout timer preview">
+      <div class="phase" id="phase">Work</div>
+      <div class="exercise" id="exercise">Set 2 of 3 · Barbell Bench Press</div>
+      <div class="ring-wrap">
+        <svg width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="Interval timer">
+          <circle cx="100" cy="100" r="86" fill="none" stroke="#3a3a3c" stroke-width="12" />
+          <circle id="ring" cx="100" cy="100" r="86" fill="none" stroke="#30d158" stroke-width="12"
+                  stroke-linecap="round" transform="rotate(-90 100 100)"
+                  stroke-dasharray="540" stroke-dashoffset="540" />
+          <text id="clock" class="clock" x="100" y="106" text-anchor="middle" font-size="48" fill="#f2f2f7">0:00</text>
+          <text id="clockSub" class="clock-sub" x="100" y="128" text-anchor="middle">of 0:45</text>
+        </svg>
+      </div>
+      <div class="completion" aria-hidden="true">
+        <div class="track"><span id="completionFill"></span></div>
+        <div class="cap">Workout Completion: <span id="completionPct">38</span>%</div>
+      </div>
+      <div class="controls" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 8h2.2v8H9zM12.8 8H15v8h-2.2z"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5l11 7L4 19z"/></svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap">
+    <div class="stat"><b>35–40<span style="font-size:15px"> min</span></b><span>A complete session, not a partial one</span></div>
+    <div class="stat"><b>2</b><span>Splits: PPL and Upper / Lower</span></div>
+    <div class="stat"><b>3<span style="font-size:15px"> days</span></b><span>A week is enough to get stronger</span></div>
+    <div class="stat"><b>0</b><span>Minutes spent staring at your phone</span></div>
+  </div>
+</div>
+
+<section class="block" id="how">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">How a session runs</span>
+      <h2 class="display">The clock does the thinking.</h2>
+      <p>Set up once and press start. The app calls every set out loud, times every rest, and keeps moving whether the phone is in your pocket or face-down on the bench. When it says you're done, you're done.</p>
+    </div>
+
+    <div class="timeline reveal" role="table" aria-label="Example session timeline">
+      <div class="tl-row">
+        <div class="tl-time">0:00</div>
+        <div class="tl-bar work"><i></i><span class="tl-label">Warm-up</span></div>
+        <div class="tl-kind">Prime</div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">4:00</div>
+        <div class="tl-bar super"><i></i><span class="tl-label">Bench + Row</span></div>
+        <div class="tl-kind">Superset</div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">6:15</div>
+        <div class="tl-bar rest"><i></i><span class="tl-label">Rest: timed, then back to work</span></div>
+        <div class="tl-kind">Rest</div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">7:30</div>
+        <div class="tl-bar super"><i></i><span class="tl-label">Pull-Ups + Dips</span></div>
+        <div class="tl-kind">Superset</div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">9:45</div>
+        <div class="tl-bar rest"><i></i><span class="tl-label">Rest</span></div>
+        <div class="tl-kind">Rest</div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">11:00</div>
+        <div class="tl-bar work"><i></i><span class="tl-label">Shoulder Press + Curls</span></div>
+        <div class="tl-kind">Work</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">What's inside</span>
+      <h2 class="display">Everything the session needs. Nothing it doesn't.</h2>
+    </div>
+    <div class="features">
+      <div class="card reveal">
+        <div class="k">Voice coaching</div>
+        <h3>It talks so you don't watch</h3>
+        <p>Spoken cues for every set and rest transition. Your music or podcast dips for the callout, then comes right back at full volume.</p>
+      </div>
+      <div class="card reveal">
+        <div class="k">Antagonist supersets</div>
+        <h3>Two lifts, one time slot</h3>
+        <p>Bench paired with row, pull-ups with dips. One muscle works while the opposite one recovers. That pairing is how a full session fits in 35 minutes.</p>
+      </div>
+      <div class="card reveal">
+        <div class="k">Progress tracking</div>
+        <h3>Top set, estimated 1RM, volume</h3>
+        <p>Every logged set charts by day with personal-record flags, and a calendar shows the streak. Pounds or kilos, your call.</p>
+      </div>
+      <div class="card reveal">
+        <div class="k">Built for locked screens</div>
+        <h3>Pocket the phone. Keep going.</h3>
+        <p>A wall-clock timer that doesn't drift, a lock-screen Live Activity, and a notification backstop. The session runs even when the phone sleeps.</p>
+      </div>
+      <div class="card reveal">
+        <div class="k">Apple Health</div>
+        <h3>Proof the short workout counted</h3>
+        <p>Reads your heart rate for each session and charts average effort over time, straight from your watch.</p>
+      </div>
+      <div class="card reveal">
+        <div class="k">Animated form</div>
+        <h3>Know the movement at a glance</h3>
+        <p>Every exercise shows an animated figure built from real recorded movement, so there's no guessing what a split squat or a hinge should look like.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pull">
+  <div class="wrap reveal">
+    <blockquote class="display">A dense session done <span class="green">every week</span> beats a perfect program done <span class="green">now and then.</span></blockquote>
+    <cite>The idea HeartLifts is built around.</cite>
+  </div>
+</div>
+
+<section class="block" id="get">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Get the app</span>
+      <h2 class="display">Try it free. Unlock the rest once.</h2>
+      <p>The full first workout is free, forever. Unlock every split, progress charts, and export when you're ready. No monthly bill.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price reveal">
+        <h3>Yearly</h3>
+        <div class="amt">$4.99<small> / year</small></div>
+        <ul>
+          <li>Both splits, every training day</li>
+          <li>Full progress charts and calendar</li>
+          <li>CSV export of your history</li>
+        </ul>
+      </div>
+      <div class="price feature reveal">
+        <span class="tag">Launch price</span>
+        <h3>Lifetime</h3>
+        <div class="amt"><s>$19.99</s>$14.99<small> once</small></div>
+        <ul>
+          <li>Everything in yearly, paid a single time</li>
+          <li>All future programs as they ship</li>
+          <li>No subscription to cancel</li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin-top:32px;">
+      <a class="btn-primary" href="#">Download on the App Store</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="brand" style="margin-bottom:12px;"><span class="mark"></span> HeartLifts</div>
+      <p>Strength training for people with more responsibilities than free time. Built for iPhone.</p>
+    </div>
+    <div class="links">
+      <a href="#how">How it works</a>
+      <a href="#get">Pricing</a>
+      <a href="privacy/">Privacy</a>
+      <a href="support/">Support</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Hero timer: mirrors the in-app engine — the ring FILLS and the clock
+  // COUNTS UP toward the interval length. No draining, no rushing.
+  (function () {
+    var clock = document.getElementById('clock');
+    var clockSub = document.getElementById('clockSub');
+    var ring = document.getElementById('ring');
+    var phase = document.getElementById('phase');
+    var exercise = document.getElementById('exercise');
+    var fill = document.getElementById('completionFill');
+    var pct = document.getElementById('completionPct');
+    var CIRC = 540;
+
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var segments = [
+      { label: 'Work', name: 'Set 2 of 3 · Barbell Bench Press', dur: 45, kind: 'work', from: 38, to: 46 },
+      { label: 'Rest', name: 'Next: Single-Arm Row', dur: 20, kind: 'rest', from: 46, to: 46 },
+      { label: 'Work', name: 'Set 3 of 3 · Single-Arm Row', dur: 45, kind: 'work', from: 46, to: 54 }
+    ];
+    var si = 0, elapsed = 0;
+
+    function fmt(s) { return Math.floor(s / 60) + ':' + String(Math.floor(s) % 60).padStart(2, '0'); }
+
+    function render() {
+      var seg = segments[si];
+      var frac = Math.min(elapsed / seg.dur, 1);
+      clock.textContent = fmt(elapsed);
+      clockSub.textContent = 'of ' + fmt(seg.dur);
+      ring.setAttribute('stroke-dashoffset', String(CIRC * (1 - frac)));
+      ring.setAttribute('stroke', seg.kind === 'rest' ? '#ff9f0a' : '#30d158');
+      phase.textContent = seg.label;
+      exercise.textContent = seg.name;
+      var p = seg.from + (seg.to - seg.from) * frac;
+      fill.style.width = p.toFixed(1) + '%';
+      fill.style.background = seg.kind === 'rest' ? '#ff9f0a' : '#30d158';
+      pct.textContent = Math.round(p);
+    }
+
+    render();
+    if (!reduce) {
+      setInterval(function () {
+        elapsed += 0.1;
+        if (elapsed >= segments[si].dur) {
+          si = (si + 1) % segments.length;
+          elapsed = 0;
+        }
+        render();
+      }, 100);
+    }
+  })();
+
+  // Scroll reveal.
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.15 });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+</script>
+</body>
+</html>
