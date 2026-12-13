@@ -4,6 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>HeartLifts: strength and conditioning in 45 minutes</title>
+<link rel="icon" type="image/png" href="favicon.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <style>
   /* Palette lifted from the app itself: iOS dark mode surfaces with the
      system green (work) and orange (rest) the timer actually uses. */
@@ -63,15 +65,7 @@
   }
   nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.01em; }
-  .brand .mark {
-    width: 26px; height: 26px; border-radius: 7px;
-    background: var(--work);
-    position: relative;
-  }
-  .brand .mark::after {
-    content: ""; position: absolute; inset: 7px 7px auto 7px; height: 3px;
-    background: var(--ink); box-shadow: 0 6px 0 var(--ink);
-  }
+  .brand .mark { width: 44px; height: 44px; display: block; margin: -6px 0; }
   .nav-cta {
     font-size: 14px; font-weight: 700; color: var(--ink);
     background: var(--paper); border: none; border-radius: 8px;
@@ -211,7 +205,7 @@
 
 <nav>
   <div class="wrap">
-    <div class="brand"><span class="mark"></span> HeartLifts</div>
+    <div class="brand"><img class="mark" src="logo.png" alt=""> HeartLifts</div>
     <a class="nav-cta" href="#get">Get the app</a>
   </div>
 </nav>
@@ -221,7 +215,7 @@
     <div>
       <span class="eyebrow">Push · Pull · Legs + Upper / Lower</span>
       <h1 class="display">The whole workout.<br><span class="green">Before they wake up.</span></h1>
-      <p class="lead">You have the gear in the garage. You know how to train. What you don't have is an hour. HeartLifts runs a complete strength session in 35 minutes and gets you back to your family.</p>
+      <p class="lead">You have the gear in the garage. You know how to train. What you don't have is an hour. HeartLifts runs a complete strength session in 25 to 35 minutes, with conditioning built into the rest clock, and gets you back to your family.</p>
       <div class="hero-actions">
         <a class="btn-primary" href="#get">Start training</a>
         <a class="btn-ghost" href="#how">See how a session runs &rsaquo;</a>
@@ -230,7 +224,7 @@
 
     <div class="device" aria-label="Live workout timer preview">
       <div class="phase" id="phase">Work</div>
-      <div class="exercise" id="exercise">Set 2 of 3 · Barbell Bench Press</div>
+      <div class="exercise" id="exercise">Set 4 of 6 · Kettlebell Swing</div>
       <div class="ring-wrap">
         <svg width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="Interval timer">
           <circle cx="100" cy="100" r="86" fill="none" stroke="#3a3a3c" stroke-width="12" />
@@ -238,12 +232,12 @@
                   stroke-linecap="round" transform="rotate(-90 100 100)"
                   stroke-dasharray="540" stroke-dashoffset="540" />
           <text id="clock" class="clock" x="100" y="106" text-anchor="middle" font-size="48" fill="#f2f2f7">0:00</text>
-          <text id="clockSub" class="clock-sub" x="100" y="128" text-anchor="middle">of 0:45</text>
+          <text id="clockSub" class="clock-sub" x="100" y="128" text-anchor="middle">of 0:20</text>
         </svg>
       </div>
       <div class="completion" aria-hidden="true">
         <div class="track"><span id="completionFill"></span></div>
-        <div class="cap">Workout Completion: <span id="completionPct">38</span>%</div>
+        <div class="cap">Workout Completion: <span id="completionPct">93</span>%</div>
       </div>
       <div class="controls" aria-hidden="true">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>
@@ -256,8 +250,8 @@
 
 <div class="strip">
   <div class="wrap">
-    <div class="stat"><b>35–40<span style="font-size:15px"> min</span></b><span>A complete session, not a partial one</span></div>
-    <div class="stat"><b>2</b><span>Splits: PPL and Upper / Lower</span></div>
+    <div class="stat"><b>25–35<span style="font-size:15px"> min</span></b><span>A complete session, warm-up included</span></div>
+    <div class="stat"><b>6</b><span>Programs, Push to Mobility</span></div>
     <div class="stat"><b>3<span style="font-size:15px"> days</span></b><span>A week is enough to get stronger</span></div>
     <div class="stat"><b>0</b><span>Minutes spent staring at your phone</span></div>
   </div>
@@ -268,41 +262,79 @@
     <div class="section-head reveal">
       <span class="eyebrow">How a session runs</span>
       <h2 class="display">The clock does the thinking.</h2>
-      <p>Set up once and press start. The app calls every set out loud, times every rest, and keeps moving whether the phone is in your pocket or face-down on the bench. When it says you're done, you're done.</p>
+      <p>Set up once and press start. The app calls every set out loud, times every rest, and keeps moving whether the phone is in your pocket or face-down on the bench. When it says you're done, you're done. Below is Legs day at default settings.</p>
     </div>
 
-    <div class="timeline reveal" role="table" aria-label="Example session timeline">
+    <div class="timeline reveal" role="table" aria-label="Legs day timeline at default settings">
       <div class="tl-row">
         <div class="tl-time">0:00</div>
         <div class="tl-bar work"><i></i><span class="tl-label">Warm-up</span></div>
         <div class="tl-kind">Prime</div>
       </div>
       <div class="tl-row">
-        <div class="tl-time">4:00</div>
-        <div class="tl-bar super"><i></i><span class="tl-label">Bench + Row</span></div>
-        <div class="tl-kind">Superset</div>
-      </div>
-      <div class="tl-row">
-        <div class="tl-time">6:15</div>
-        <div class="tl-bar rest"><i></i><span class="tl-label">Rest: timed, then back to work</span></div>
-        <div class="tl-kind">Rest</div>
-      </div>
-      <div class="tl-row">
-        <div class="tl-time">7:30</div>
-        <div class="tl-bar super"><i></i><span class="tl-label">Pull-Ups + Dips</span></div>
-        <div class="tl-kind">Superset</div>
-      </div>
-      <div class="tl-row">
-        <div class="tl-time">9:45</div>
-        <div class="tl-bar rest"><i></i><span class="tl-label">Rest</span></div>
-        <div class="tl-kind">Rest</div>
-      </div>
-      <div class="tl-row">
-        <div class="tl-time">11:00</div>
-        <div class="tl-bar work"><i></i><span class="tl-label">Shoulder Press + Curls</span></div>
+        <div class="tl-time">5:00</div>
+        <div class="tl-bar work"><i></i><span class="tl-label">Back Squats · 3 sets, 90s rest</span></div>
         <div class="tl-kind">Work</div>
       </div>
+      <div class="tl-row">
+        <div class="tl-time">11:15</div>
+        <div class="tl-bar work"><i></i><span class="tl-label">Split Squat · each leg</span></div>
+        <div class="tl-kind">Work</div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">18:21</div>
+        <div class="tl-bar super"><i></i><span class="tl-label">Calf Raises + Ab Roller</span></div>
+        <div class="tl-kind">Superset</div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">23:51</div>
+        <div class="tl-bar work"><i></i><span class="tl-label">Single-Leg Glute Bridge</span></div>
+        <div class="tl-kind">Work</div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">27:11</div>
+        <div class="tl-bar super"><i></i><span class="tl-label">Kettlebell Swings · 6 × 20s on, 40s off</span></div>
+        <div class="tl-kind">Intervals</div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">32:31</div>
+        <div class="tl-bar rest"><i></i><span class="tl-label">Done. Log your sets.</span></div>
+        <div class="tl-kind">Finish</div>
+      </div>
     </div>
+  </div>
+</section>
+
+<section class="block" id="heart" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Heart and conditioning</span>
+      <h2 class="display">The rest clock is conditioning.</h2>
+      <p>Short, timed rests keep your heart rate up between sets, so the same half hour that builds strength also builds your engine. As you get fitter you recover faster at the same weights, and you can see it in the numbers.</p>
+    </div>
+    <div class="features">
+      <div class="card reveal">
+        <div class="k">Timed rest</div>
+        <h3>Rest is counted, not guessed</h3>
+        <p>30 to 90 seconds depending on the lift. Heavy lifts get full recovery. Accessories run tight, so your heart rate never fully settles.</p>
+      </div>
+      <div class="card reveal">
+        <div class="k">Swing finishers</div>
+        <h3>Six rounds of kettlebell swings</h3>
+        <p>Leg days end with 20 seconds on, 40 off. Hard, short, and easy on the joints. A dumbbell works too.</p>
+      </div>
+      <div class="card reveal">
+        <div class="k">Session density</div>
+        <h3>More work in the same minutes</h3>
+        <p>Every session logs pounds moved per active minute and, with Apple Watch, average heart rate. Density going up while effort holds steady is conditioning you can see.</p>
+      </div>
+      <div class="card reveal">
+        <div class="k">VO2 max</div>
+        <h3>Your long-term fitness trend</h3>
+        <p>If your Apple Watch estimates VO2 max, HeartLifts charts it from Apple Health next to your training history.</p>
+      </div>
+    </div>
+    <p style="margin-top:22px;font-size:13px;color:var(--steel);">HeartLifts is a training app, not a medical device. If you have a heart condition or haven't exercised in a while, check with your doctor before starting.</p>
   </div>
 </section>
 
@@ -319,29 +351,29 @@
         <p>Spoken cues for every set and rest transition. Your music or podcast dips for the callout, then comes right back at full volume.</p>
       </div>
       <div class="card reveal">
-        <div class="k">Antagonist supersets</div>
+        <div class="k">Paired sets</div>
         <h3>Two lifts, one time slot</h3>
-        <p>Bench paired with row, pull-ups with dips. One muscle works while the opposite one recovers. That pairing is how a full session fits in 35 minutes.</p>
+        <p>Pull-ups with dips, incline press with goblet squats. One works while the other recovers. That pairing is how a full session fits in about half an hour.</p>
       </div>
       <div class="card reveal">
         <div class="k">Progress tracking</div>
         <h3>Top set, estimated 1RM, volume</h3>
-        <p>Every logged set charts by day with personal-record flags, and a calendar shows the streak. Pounds or kilos, your call.</p>
+        <p>Every logged set charts by day with personal-record flags, and a calendar shows every session. Pounds or kilos, your call.</p>
       </div>
       <div class="card reveal">
         <div class="k">Built for locked screens</div>
         <h3>Pocket the phone. Keep going.</h3>
-        <p>A wall-clock timer that doesn't drift, a lock-screen Live Activity, and a notification backstop. The session runs even when the phone sleeps.</p>
+        <p>Start your own playlist or podcast, pocket the phone, and lift. The voice cues play over your music, the timer doesn't drift, and a lock-screen Live Activity shows where you are. The session keeps running while the phone sleeps.</p>
       </div>
       <div class="card reveal">
-        <div class="k">Apple Health</div>
-        <h3>Proof the short workout counted</h3>
-        <p>Reads your heart rate for each session and charts average effort over time, straight from your watch.</p>
+        <div class="k">Weight suggestions</div>
+        <h3>Know what to load before you start</h3>
+        <p>Before each session the app suggests weights for the main lifts from your last results, rounded to the bar, plates and dumbbells you actually own.</p>
       </div>
       <div class="card reveal">
         <div class="k">Animated form</div>
         <h3>Know the movement at a glance</h3>
-        <p>Every exercise shows an animated figure built from real recorded movement, so there's no guessing what a split squat or a hinge should look like.</p>
+        <p>Every exercise shows an animated figure, so there's no guessing what a split squat or a swing should look like.</p>
       </div>
     </div>
   </div>
@@ -359,26 +391,28 @@
     <div class="section-head reveal">
       <span class="eyebrow">Get the app</span>
       <h2 class="display">Try it free. Unlock the rest once.</h2>
-      <p>The full first workout is free, forever. Unlock every split, progress charts, and export when you're ready. No monthly bill.</p>
+      <p>The Push workout is free, forever. Unlock every program, the heart rate and progress charts, and export when you're ready. No monthly bill.</p>
     </div>
     <div class="price-grid">
       <div class="price reveal">
         <h3>Yearly</h3>
         <div class="amt">$4.99<small> / year</small></div>
         <ul>
-          <li>Both splits, every training day</li>
-          <li>Full progress charts and calendar</li>
+          <li>Every program, both splits</li>
+          <li>Strength, density and heart rate charts</li>
+          <li>VO2 max trend from Apple Health</li>
           <li>CSV export of your history</li>
         </ul>
       </div>
       <div class="price feature reveal">
-        <span class="tag">Launch price</span>
+        <span class="tag">Launch offer</span>
         <h3>Lifetime</h3>
-        <div class="amt"><s>$19.99</s>$14.99<small> once</small></div>
+        <div class="amt">$14.99<small> once</small></div>
         <ul>
           <li>Everything in yearly, paid a single time</li>
           <li>All future programs as they ship</li>
           <li>No subscription to cancel</li>
+          <li>Available for the first 3 months only</li>
         </ul>
       </div>
     </div>
@@ -391,11 +425,12 @@
 <footer>
   <div class="wrap">
     <div>
-      <div class="brand" style="margin-bottom:12px;"><span class="mark"></span> HeartLifts</div>
+      <div class="brand" style="margin-bottom:12px;"><img class="mark" src="logo.png" alt=""> HeartLifts</div>
       <p>Strength training for people with more responsibilities than free time. Built for iPhone.</p>
     </div>
     <div class="links">
       <a href="#how">How it works</a>
+      <a href="#heart">Conditioning</a>
       <a href="#get">Pricing</a>
       <a href="privacy/">Privacy</a>
       <a href="support/">Support</a>
@@ -404,8 +439,8 @@
 </footer>
 
 <script>
-  // Hero timer: mirrors the in-app engine — the ring FILLS and the clock
-  // COUNTS UP toward the interval length. No draining, no rushing.
+  // Hero timer: mirrors the in-app engine. The ring FILLS and the clock
+  // COUNTS UP toward the interval length. Legs day, final swing intervals.
   (function () {
     var clock = document.getElementById('clock');
     var clockSub = document.getElementById('clockSub');
@@ -419,9 +454,9 @@
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     var segments = [
-      { label: 'Work', name: 'Set 2 of 3 · Barbell Bench Press', dur: 45, kind: 'work', from: 38, to: 46 },
-      { label: 'Rest', name: 'Next: Single-Arm Row', dur: 20, kind: 'rest', from: 46, to: 46 },
-      { label: 'Work', name: 'Set 3 of 3 · Single-Arm Row', dur: 45, kind: 'work', from: 46, to: 54 }
+      { label: 'Work', name: 'Set 4 of 6 · Kettlebell Swing', dur: 20, kind: 'work', from: 92.8, to: 93.8 },
+      { label: 'Rest', name: 'Next: Set 5 of 6', dur: 40, kind: 'rest', from: 93.8, to: 95.9 },
+      { label: 'Work', name: 'Set 5 of 6 · Kettlebell Swing', dur: 20, kind: 'work', from: 95.9, to: 96.9 }
     ];
     var si = 0, elapsed = 0;
 
