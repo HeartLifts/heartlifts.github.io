@@ -4,6 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>HeartLifts: strength and conditioning in 45 minutes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&display=swap" rel="stylesheet" />
 <link rel="icon" type="image/png" href="favicon.png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <style>
@@ -193,6 +196,12 @@
   .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
   .reveal.in { opacity: 1; transform: none; }
 
+  .who-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 48px; align-items: center; }
+  .who-grid svg { width: 100%; max-width: 460px; height: auto; display: block; margin: 0 auto; }
+  .note { border-left: 3px solid #FF9F0A; background: rgba(255,159,10,0.08); padding: 14px 16px; border-radius: 8px; color: var(--fog); font-size: 15px; margin-top: 18px; }
+  .next-list { margin: 14px 0 0; padding-left: 18px; color: var(--fog); font-size: 15px; }
+  .next-list li { margin-bottom: 6px; }
+  @media (max-width: 860px) { .who-grid { grid-template-columns: 1fr; gap: 28px; } }
   @media (max-width: 860px) {
     .hero-grid { grid-template-columns: 1fr; gap: 40px; }
     .features, .price-grid { grid-template-columns: 1fr; }
@@ -256,6 +265,24 @@
     <div class="stat"><b>0</b><span>Minutes spent staring at your phone</span></div>
   </div>
 </div>
+
+<section class="block" id="who">
+  <div class="wrap who-grid">
+    <div class="reveal"><svg viewBox="0 0 600 558" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Strength, heart and time overlap at HeartLifts"><defs><radialGradient id="g0"><stop offset="0%" stop-color="#34D399" stop-opacity="0.78"/><stop offset="100%" stop-color="#34D399" stop-opacity="0.32"/></radialGradient><radialGradient id="g1"><stop offset="0%" stop-color="#FF4D5E" stop-opacity="0.78"/><stop offset="100%" stop-color="#FF4D5E" stop-opacity="0.32"/></radialGradient><radialGradient id="g2"><stop offset="0%" stop-color="#4F8CFF" stop-opacity="0.78"/><stop offset="100%" stop-color="#4F8CFF" stop-opacity="0.32"/></radialGradient><filter id="sh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8.4"/></filter></defs><g style="isolation:isolate"><circle cx="300.0" cy="222.0" r="150.0" fill="url(#g0)" style="mix-blend-mode:screen"/><circle cx="227.3" cy="348.0" r="150.0" fill="url(#g1)" style="mix-blend-mode:screen"/><circle cx="372.7" cy="348.0" r="150.0" fill="url(#g2)" style="mix-blend-mode:screen"/><text x="300.0" y="51.0" text-anchor="middle" font-family="DM Sans" font-weight="700" font-size="21.6" letter-spacing="4.2" fill="#6EE7B7">STRENGTH</text><text x="161.8" y="522.0" text-anchor="middle" font-family="DM Sans" font-weight="700" font-size="21.6" letter-spacing="4.2" fill="#FF8A95">HEART</text><text x="438.2" y="522.0" text-anchor="middle" font-family="DM Sans" font-weight="700" font-size="21.6" letter-spacing="4.2" fill="#93B4FF">TIME</text><text x="211.0" y="254.8" text-anchor="middle" dominant-baseline="central" font-family="DM Sans" font-weight="500" font-size="14.4" letter-spacing="0.2" fill="#FFFFFF" fill-opacity="0.9">Swings</text><text x="389.0" y="245.8" text-anchor="middle" dominant-baseline="central" font-family="DM Sans" font-weight="500" font-size="14.4" letter-spacing="0.2" fill="#FFFFFF" fill-opacity="0.9">Compound</text><text x="389.0" y="263.8" text-anchor="middle" dominant-baseline="central" font-family="DM Sans" font-weight="500" font-size="14.4" letter-spacing="0.2" fill="#FFFFFF" fill-opacity="0.9">lifts</text><text x="300.0" y="408.8" text-anchor="middle" dominant-baseline="central" font-family="DM Sans" font-weight="500" font-size="14.4" letter-spacing="0.2" fill="#FFFFFF" fill-opacity="0.9">Intervals</text><rect x="255.0" y="267.0" width="90.0" height="90.0" rx="20.7" fill="#000" opacity="0.45" filter="url(#sh)"/><rect x="255.0" y="261.0" width="90.0" height="90.0" rx="20.7" fill="#E8383F"/><g transform="translate(255.0,261.0) scale(0.08789)"><rect x="64.0" y="499.0" width="60.0" height="26.0" rx="10.0" fill="#fff"/><rect x="123.0" y="392.0" width="34.0" height="240.0" rx="13.0" fill="#fff"/><rect x="162.0" y="336.0" width="48.0" height="352.0" rx="17.0" fill="#fff"/><rect x="214.0" y="470.0" width="20.0" height="84.0" rx="7.0" fill="#fff"/><rect x="900.0" y="499.0" width="60.0" height="26.0" rx="10.0" fill="#fff"/><rect x="867.0" y="392.0" width="34.0" height="240.0" rx="13.0" fill="#fff"/><rect x="814.0" y="336.0" width="48.0" height="352.0" rx="17.0" fill="#fff"/><rect x="790.0" y="470.0" width="20.0" height="84.0" rx="7.0" fill="#fff"/><path d="M232,512 L380,512 L408,476 L436,512 L462,512 L488,560 L526,312 L568,640 L594,512 L630,512 L662,464 L694,512 L792,512" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg></div>
+    <div class="reveal">
+      <span class="eyebrow">Who it's for</span>
+      <h2 class="display" style="font-size:clamp(30px,4.4vw,46px);margin:14px 0 16px;">Strength, heart, time. All three.</h2>
+      <p style="color:var(--fog);font-size:17px;">HeartLifts is for people who already know the big lifts and want one session that builds strength, trains the heart, and fits in about half an hour.</p>
+      <div class="note"><b style="color:var(--paper)">New to lifting?</b> Learn each movement with light weight first. Turn on Beginner Mode for 30 seconds more rest, and pause whenever you need to. The app sets the pace; you set the limits.</div>
+      <p style="color:var(--paper);font-weight:700;margin:26px 0 0;">Coming next</p>
+      <ul class="next-list">
+        <li>Swap any exercise for the equipment you have, with matching voice cues and animations</li>
+        <li>Form guides for each lift</li>
+        <li>Your workout on the lock screen</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
 <section class="block" id="how">
   <div class="wrap">
@@ -363,7 +390,7 @@
       <div class="card reveal">
         <div class="k">Built for locked screens</div>
         <h3>Pocket the phone. Keep going.</h3>
-        <p>Start your own playlist or podcast, pocket the phone, and lift. The voice cues play over your music, the timer doesn't drift, and a lock-screen Live Activity shows where you are. The session keeps running while the phone sleeps.</p>
+        <p>Start your own playlist or podcast, pocket the phone, and lift. The voice cues play over your music, the timer doesn't drift, and the session keeps running while the phone sleeps.</p>
       </div>
       <div class="card reveal">
         <div class="k">Weight suggestions</div>
@@ -429,6 +456,7 @@
       <p>Strength training for people with more responsibilities than free time. Built for iPhone.</p>
     </div>
     <div class="links">
+      <a href="#who">Who it's for</a>
       <a href="#how">How it works</a>
       <a href="#heart">Conditioning</a>
       <a href="#get">Pricing</a>
